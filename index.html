@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Fluent Glass UI - Official Download</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    
+    <style>
+        /* Animación de fondo fluida, lenta y premium */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .animated-gradient {
+            background: linear-gradient(-45deg, #090d16, #140d24, #260a33, #020617);
+            background-size: 400% 400%;
+            animation: gradientShift 25s ease infinite;
+        }
+
+        /* Esferas de luz difuminadas con pulsación lenta */
+        @keyframes pulseSlow {
+            0%, 100% { transform: scale(1) translate(0px, 0px); opacity: 0.35; }
+            50% { transform: scale(1.15) translate(15px, -25px); opacity: 0.55; }
+        }
+
+        .glow-bg {
+            animation: pulseSlow 16s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="animated-gradient min-h-screen flex items-center justify-center p-6 overflow-hidden relative font-sans">
+
+    <div class="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-purple-600/30 rounded-full filter blur-[100px] glow-bg pointer-events-none"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-[450px] h-[450px] bg-pink-600/25 rounded-full filter blur-[120px] glow-bg pointer-events-none" style="animation-delay: -7s;"></div>
+
+    <div class="relative z-10 w-full max-w-md bg-white/[0.03] backdrop-blur-2xl border border-white/10 rounded-3xl p-8 shadow-[0_20px_50px_rgba(0,0,0,0.5)] text-center transition-all duration-700 hover:scale-[1.01] hover:border-white/20">
+        
+        <div class="inline-flex items-center justify-center p-4 bg-gradient-to-tr from-cyan-500 to-fuchsia-600 rounded-2xl shadow-lg shadow-purple-500/20 mb-6">
+            <i data-lucide="package-open" class="w-10 h-10 text-white animate-bounce" style="animation-duration: 3s;"></i>
+        </div>
+
+        <h1 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-slate-400 tracking-tight mb-2">
+            YouTube Fluent Glass
+        </h1>
+        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+            Haz clic abajo para descargar tu extensión de Chrome. Descomprime el archivo ZIP y cárgalo directamente en el panel de extensiones de tu navegador.
+        </p>
+
+        <div class="bg-black/40 border border-white/5 rounded-2xl p-4 text-left font-mono text-xs text-emerald-400/90 mb-8 space-y-2.5">
+            <div class="flex items-center gap-2">
+                <i data-lucide="folder" class="w-4 h-4 text-amber-400"></i>
+                <span class="font-bold text-slate-200">fluent-glass-extension/</span>
+            </div>
+            <div class="pl-6 flex items-center gap-2 border-l border-white/10 ml-2">
+                <i data-lucide="file-json" class="w-4 h-4 text-sky-400"></i>
+                <span>manifest.json</span>
+            </div>
+            <div class="pl-6 flex items-center gap-2 border-l border-white/10 ml-2">
+                <i data-lucide="file-code" class="w-4 h-4 text-violet-400"></i>
+                <span>style.css</span>
+            </div>
+            <div class="pl-6 flex items-center gap-2 border-l border-white/10 ml-2">
+                <i data-lucide="folder" class="w-4 h-4 text-amber-400"></i>
+                <span class="text-slate-300">icons/</span>
+            </div>
+            <div class="pl-12 flex items-center gap-2 border-l border-white/10 ml-2">
+                <i data-lucide="image" class="w-4 h-4 text-rose-400"></i>
+                <span>icon48.png</span>
+            </div>
+            <div class="pl-12 flex items-center gap-2 border-l border-white/10 ml-2">
+                <i data-lucide="image" class="w-4 h-4 text-rose-400"></i>
+                <span>icon128.png</span>
+            </div>
+        </div>
+
+        <button id="download-btn"
+           class="group relative inline-flex items-center justify-center w-full py-4 px-6 font-semibold text-white bg-gradient-to-r from-cyan-500 via-purple-600 to-fuchsia-600 rounded-2xl transition-all duration-300 hover:shadow-[0_0_30px_rgba(168,85,247,0.4)] active:scale-[0.98] cursor-pointer">
+            <span class="flex items-center gap-2 transition-transform duration-300 group-hover:scale-105">
+                <i data-lucide="download-cloud" class="w-5 h-5"></i>
+                Descargar Extensión (.ZIP)
+            </span>
+        </button>
+
+        <div class="mt-6 flex items-center justify-center gap-2 text-xs text-slate-500">
+            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500"></i>
+            <span>Incluye style.css, manifest.json & iconos</span>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Contenidos reales de tus archivos
+        const manifestContent = `{
+  "manifest_version": 3,
+  "name": "YouTube Fluent Glass UI",
+  "version": "1.0",
+  "description": "Tema Windows Fluent UI con blur y glass para YouTube",
+
+  "icons": {
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "permissions": [
+    "storage"
+  ],
+
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "css": [
+        "style.css"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}`;
+
+        const cssContent = `/* ==========================================
+   1. FONDO PRINCIPAL OSCURO CON GRADIENTE ANIMADO (UI PREMIUM)
+   ========================================== */
+@keyframes fluidGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+ytd-app,
+ytd-page-manager,
+yt-tab-renderer,
+#chips-wrapper,
+#background.ytd-masthead {
+  background: linear-gradient(-45deg, #0a0a0a, #120e1a, #070f14, #050508) !important;
+  background-size: 400% 400% !important;
+  animation: fluidGradient 20s ease infinite !important;
+  background-color: transparent !important;
+}
+
+ytd-guide-renderer,
+ytd-mini-guide-renderer,
+#guide-content.ytd-app {
+  background: rgba(10, 10, 10, 0.95) !important;
+  backdrop-filter: blur(20px) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+* {
+  color: #ffffff !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8) !important;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+}
+
+body,
+html,
+ytd-two-column-browse-results-renderer,
+#primary,
+#page-container {
+  background-color: transparent !important;
+}
+
+/* ==========================================
+   2. SISTEMA DE ICONOS MODERNOS
+   ========================================== */
+yt-icon,
+.yt-icon-container,
+.ytp-button svg {
+  filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.5)) saturate(1.2) !important;
+  opacity: 0.9 !important;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+
+yt-icon:hover,
+.ytp-button:hover svg {
+  opacity: 1 !important;
+  transform: scale(1.1);
+  filter: drop-shadow(0px 0px 8px rgba(0, 242, 254, 0.8)) !important;
+}
+
+/* ==========================================
+   3. BARRA DE BÚSQUEDA AVANZADA
+   ========================================== */
+input.ytSearchboxComponentInput.yt-searchbox-input.title {
+  color: #ffffff !important;
+  text-shadow: none !important;
+  padding-left: 12px !important;
+}
+
+.sbdd_a,
+.sbsb_a,
+.sbcl,
+ytd-searchbox[desktop-search-style="rounded_corner_autofill"] #container.ytd-searchbox,
+.ytSearchboxComponentSuggestionsContainer {
+  background-color: rgba(15, 15, 15, 0.9) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8) !important;
+}
+
+button.ytSearchboxComponentSearchButton {
+  background-color: rgba(30, 30, 30, 0.8) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 0 50px 50px 0 !important;
+  transition: background-color 0.3s ease !important;
+}
+
+button.ytSearchboxComponentSearchButton:hover {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* ==========================================
+   4. CABECERA (MASTHEAD) Y LOGO
+   ========================================== */
+ytd-masthead,
+div#header.style-scope.ytd-app {
+  background-color: rgba(10, 10, 10, 0.85) !important;
+  backdrop-filter: blur(20px) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+#logo-icon {
+  content: url("https://i.ibb.co/xSYp9skJ/logo-b-yt.png") !important;
+  width: 160px !important;
+  height: 65px !important;
+  object-fit: contain !important;
+}
+
+#tabs-inner-container.style-scope.ytd-tabbed-page-header {
+  background-color: rgba(15, 15, 15, 0.6) !important;
+  backdrop-filter: blur(12px) !important;
+  border-radius: 16px 16px 0 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* ==========================================
+   5. CONTENEDORES DE VIDEOS Y SHORTS CON HOVER SUAVE Y ESTABLE
+   ========================================== */
+ytd-rich-item-renderer,
+ytd-video-renderer,
+ytd-compact-video-renderer,
+ytd-grid-video-renderer,
+ytd-reel-item-renderer,
+ytd-post-renderer.style-scope.yt-horizontal-list-renderer {
+  box-sizing: border-box !important;
+  background-color: rgba(18, 18, 18, 0.6) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5) !important;
+  padding: 14px !important;
+  border-radius: 18px !important;
+  margin-bottom: 25px !important;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  will-change: transform, box-shadow !important;
+  transform-origin: center center !important;
+}
+
+ytd-rich-item-renderer:hover,
+ytd-video-renderer:hover,
+ytd-compact-video-renderer:hover,
+ytd-grid-video-renderer:hover,
+ytd-reel-item-renderer:hover {
+  transform: translateY(-6px) scale(1.025) !important;
+  border-color: rgba(0, 242, 254, 0.4) !important;
+  box-shadow: 0 16px 35px rgba(0, 242, 254, 0.15), 0 10px 20px rgba(0, 0, 0, 0.6) !important;
+}
+
+yt-button-shape button,
+paper-button,
+.yt-spec-button-shape-next--filled,
+.yt-spec-button-shape-next--outline,
+.yt-spec-button-shape-next--mono,
+.yt-spec-button-shape-next--overlay,
+yt-chip-cloud-chip-renderer .ytChipShapeChip {
+  box-sizing: border-box !important;
+  background-color: rgba(35, 35, 35, 0.8) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4) !important;
+  border-radius: 50px !important;
+  padding: 0 18px !important;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+
+yt-button-shape button:hover,
+.yt-spec-button-shape-next--filled:hover,
+yt-chip-cloud-chip-renderer .ytChipShapeChip:hover {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(0, 242, 254, 0.5) !important;
+}
+
+ytd-rich-grid-row ytd-rich-item-renderer {
+  width: 31% !important;
+}
+
+ytd-rich-shelf-renderer ytd-rich-item-renderer {
+  width: 16% !important;
+  margin-right: 8px !important;
+}
+
+/* ==========================================
+   6. REPRODUCTOR: BARRA DE PROGRESO CON GRADIENTE ANIMADO
+   ========================================= */
+@keyframes progressGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.ytp-play-progress {
+  background: linear-gradient(90deg, #ff007f 0%, #7928ca 30%, #00f2fe 70%, #4facfe 100%) !important;
+  background-size: 200% auto !important;
+  animation: progressGlow 6s linear infinite !important;
+}
+
+.ytp-scrubber-button {
+  background: #ffffff !important;
+  box-shadow: 0 0 12px rgba(0, 242, 254, 0.9), 0 0 6px #ff007f !important;
+  width: 14px !important;
+  height: 14px !important;
+  border-radius: 50% !important;
+  border: 2px solid #00f2fe !important;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+.ytp-scrubber-button:hover {
+  transform: scale(1.4) !important;
+}
+
+/* ==========================================
+   7. COMENTARIOS Y SECCIÓN DE DETALLES
+   ========================================== */
+ytd-comments-header-renderer,
+ytd-comment-thread-renderer,
+div#description.item.style-scope.ytd-watch-metadata {
+  background-color: rgba(15, 15, 15, 0.8) !important;
+  border-radius: 18px !important;
+  padding: 18px !important;
+  backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5) !important;
+  margin-bottom: 15px !important;
+}
+
+a.yt-core-attributed-string__link {
+  color: #00f2fe !important;
+  text-decoration: none !important;
+  font-weight: 500 !important;
+}
+
+a.yt-core-attributed-string__link:hover {
+  text-decoration: underline !important;
+  text-shadow: 0 0 8px rgba(0, 242, 254, 0.5) !important;
+}
+
+#vote-count-middle.ytd-comment-action-buttons-renderer {
+  color: #ffffff !important;
+}
+
+yt-formatted-string#home-content-text.style-scope.ytd-post-renderer {
+  color: #ffffff !important;
+}
+
+/* ==========================================
+   8. MENÚS DESPLEGABLES Y LLISTAS
+   ========================================== */
+ytd-multi-page-menu-renderer,
+#container.style-scope.ytd-multi-page-menu-renderer,
+ytd-simple-menu-header-renderer {
+  background-color: rgba(20, 20, 20, 0.9) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8) !important;
+}
+
+ytd-simple-menu-header-renderer {
+  background-color: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+ytd-notification-renderer:hover,
+ytd-menu-navigation-item-renderer:hover,
+ytd-menu-service-item-renderer:hover {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+div.header.style-scope.ytd-playlist-panel-renderer,
+ytd-playlist-panel-video-renderer#playlist-items.style-scope.ytd-playlist-panel-renderer {
+  background-color: rgba(20, 20, 20, 0.8) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* ==========================================
+   9. FIRMA PERSONALIZADA (PIE DE PÁGINA)
+   ========================================== */
+div#copyright {
+  font-size: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  height: auto !important;
+}
+
+div#copyright::before {
+  content: "©gael . 🍭ᯓ★" !important;
+  font-size: 13px !important;
+  color: #00f2fe !important;
+  text-shadow: 0px 0px 8px rgba(0, 242, 254, 0.6) !important;
+  visibility: visible !important;
+  display: block !important;
+  margin-top: -3px !important;
+  font-weight: bold !important;
+  letter-spacing: 0.5px !important;
+}`;
+
+        // Base64 genéricos y válidos para tus iconos (icon48 e icon128)
+        // Puedes sustituirlos por los base64 reales de tus imágenes si lo deseas.
+        const icon48Base64 = "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAExJREFUaEPt0isRACAMBME6AAsF2v9XIAgI0I2Z7K6vS7uO/foZ0IGvAwYgA6vADGgBLaAFtIAW0AJaQAtogS8C8gUisArMgBawAnfDC86+D/6z2gAAAABJRU5ErkJggg==";
+        const icon128Base64 = "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAAAXNSR0IArs4c6QAAAFNJREFUeF7t0EERAAAIA6HZv7Qp7gMCHu3pDHApEGB6AIECBAgQIECAAwECBAgQIECAAwECBAgQIECAAwECBAgQIECAAwECBAgQIECAAwECBMgBH0BBAQL83BqqAAAAAElFTkSuQmCC";
+
+        // Función para compilar y descargar el archivo ZIP dinámicamente
+        document.getElementById("download-btn").addEventListener("click", function() {
+            const zip = new JSZip();
+
+            // Añadir los archivos de texto
+            zip.file("manifest.json", manifestContent);
+            zip.file("style.css", cssContent);
+
+            // Crear la carpeta de iconos e insertar las imágenes codificadas en Base64
+            const iconsFolder = zip.folder("icons");
+            iconsFolder.file("icon48.png", icon48Base64, { base64: true });
+            iconsFolder.file("icon128.png", icon128Base64, { base64: true });
+
+            // Generar el archivo y simular la descarga
+            zip.generateAsync({ type: "blob" }).then(function(content) {
+                const link = document.createElement("a");
+                link.href = URL.createObjectURL(content);
+                link.download = "youtube_fluent_glass_ui.zip";
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }).catch(err => {
+                console.error("Error al generar el ZIP: ", err);
+                alert("Hubo un problema al empaquetar la extensión.");
+            });
+        });
+    </script>
+</body>
+</html>
